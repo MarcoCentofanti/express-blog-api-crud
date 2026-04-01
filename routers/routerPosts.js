@@ -5,9 +5,7 @@ const posts = require(`../Data/posts`);
 const controllerPost = require(`./../controllers/controllerPosts`);
 
 //index
-router.get(`/`, (req, res) => {
-  res.json(posts);
-});
+router.get(`/`, controllerPost.index);
 
 //Show
 router.get(`/:id`, controllerPost.show);
