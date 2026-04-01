@@ -1,0 +1,77 @@
+const posts = require(`./../Data/posts`);
+
+// INDEX
+function index(req, res) {
+  res.json(posts);
+}
+
+// SHOW
+function show(req, res) {
+  const id = parseInt(req.params.id);
+  const found = posts.find((element) => element.id === id);
+  if (found) {
+    res.json(found);
+  } else {
+    res.status(404);
+    return res.json({
+      error: "Not Found",
+      message: "Post not found",
+    });
+  }
+}
+
+// CREATE
+function create(req, res) {
+  res.send("Post creato");
+}
+
+// UPDATE
+function update(req, res) {
+  const id = parseInt(req.params.id);
+  const found = posts.find((e) => e.id === id);
+
+  if (found) {
+    res.send("Post modificato (update)");
+  } else {
+    res.status(404);
+    res.json({
+      error: "404",
+      message: "Post not found",
+    });
+  }
+}
+
+// MODIFY
+function modify(req, res) {
+  const id = parseInt(req.params.id);
+  const found = posts.find((e) => e.id === id);
+
+  if (found) {
+    res.send("post modificato (patch)");
+  } else {
+    res.status(404);
+    return res.json({
+      error: "404",
+      message: "Post not found",
+    });
+  }
+}
+
+//DESTROY
+function destroy(req, res) {
+  const id = parseInt(req.params.id);
+  const found = posts.find((e) => e.id === id);
+  if (found) {
+    posts.splice(posts.indexOf(found), 1);
+    console.log(posts);
+    return res.sendStatus(204);
+  } else {
+    res.status(404);
+    return res.json({
+      error: "404",
+      message: "Post not found",
+    });
+  }
+}
+
+module.exports = { index, show, create, update, modify, destroy };
