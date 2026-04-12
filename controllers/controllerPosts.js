@@ -31,11 +31,20 @@ function show(req, res) {
 
 // CREATE
 function create(req, res) {
-  const newElement = req.body;
-  newElement.id = posts.length + 1;
-  posts.push(newElement);
-  console.log(newElement);
-  res.send(posts);
+  const newId = posts.length + 1;
+
+  const newPost = {
+    id: newId,
+    title: req.body.title,
+    content: req.body.content,
+    image: req.body.image,
+    tags: req.body.image,
+    tags: req.body.tags,
+  };
+  posts.push(newPost);
+  console.log(newPost);
+  res.status(201);
+  res.json(newPost);
 }
 
 // UPDATE
