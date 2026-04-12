@@ -2,7 +2,7 @@ const express = require(`express`);
 const app = express();
 const port = 3000;
 const routerPost = require(`./routers/routerPosts`);
-
+const notFound = require(`./middlewares/notFound`);
 app.use(express.json());
 app.use(express.static(`public`));
 
@@ -16,3 +16,5 @@ app.use(`/posts`, routerPost);
 app.listen(port, () => {
   console.log("server attivo");
 });
+
+app.use(notFound);
