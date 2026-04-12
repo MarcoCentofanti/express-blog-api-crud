@@ -1,7 +1,6 @@
 const express = require(`express`);
 const router = express.Router();
 
-const posts = require(`../Data/posts`);
 const controllerPost = require(`./../controllers/controllerPosts`);
 
 //index

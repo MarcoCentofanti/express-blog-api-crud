@@ -2,9 +2,9 @@ const express = require(`express`);
 const app = express();
 const port = 3000;
 const routerPost = require(`./routers/routerPosts`);
-app.use(express.static(`public`));
 
-const posts = require(`./Data/posts`);
+app.use(express.json());
+app.use(express.static(`public`));
 
 //benvenuto
 app.get(`/`, (req, res) => {

@@ -1,3 +1,4 @@
+const { post } = require("../routers/routerPosts");
 const posts = require(`./../Data/posts`);
 
 // INDEX
@@ -30,7 +31,11 @@ function show(req, res) {
 
 // CREATE
 function create(req, res) {
-  res.send("Post creato");
+  const newElement = req.body;
+  newElement.id = posts.length + 1;
+  posts.push(newElement);
+  console.log(newElement);
+  res.send(posts);
 }
 
 // UPDATE
