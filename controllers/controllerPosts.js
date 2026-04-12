@@ -50,9 +50,15 @@ function create(req, res) {
 // UPDATE
 function update(req, res) {
   const id = parseInt(req.params.id);
-  const found = posts.find((e) => e.id === id);
+  const postFound = posts.find((e) => e.id === id);
 
-  if (found) {
+  if (postFound) {
+    ((postFound.id = req.body.id),
+      (postFound.title = req.body.title),
+      (postFound.content = req.body.content),
+      (postFound.image = req.body.image),
+      (postFound.tags = req.body.tags),
+      console.log(posts));
     res.send("Post modificato (update)");
   } else {
     res.status(404);
@@ -66,9 +72,9 @@ function update(req, res) {
 // MODIFY
 function modify(req, res) {
   const id = parseInt(req.params.id);
-  const found = posts.find((e) => e.id === id);
+  const postFound = posts.find((e) => e.id === id);
 
-  if (found) {
+  if (postFound) {
     res.send("post modificato (patch)");
   } else {
     res.status(404);
